@@ -18,7 +18,7 @@
     "url": "https://github.com/ST1Uon3/desarrollo_de_software_tailwind_trayecto_1-/issues"
   },
   "homepage": "https://github.com/ST1Uon3/desarrollo_de_software_tailwind_trayecto_1-#readme",
-  "dependencies": {
+  "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
   }

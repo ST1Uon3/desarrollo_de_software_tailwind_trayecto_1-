@@ -111,3 +111,29 @@ opciones, y el diseño se mantiene consistente en toda la página.
  #### 5. Recomendación justificada para Rueda Libre
  Para **Rueda Libre**, recomiendo **Tailwind CSS** para las páginas de marca y campañas (como la landing de **Rueda Nocturna**), ya que permite mantener una identidad visual propia, controlar con precisión el comportamiento mobile-first y evitar cargar JavaScript innecesario cuando la página no requiere componentes interactivos complejos del framework. Bootstrap sigue siendo una alternativa válida si en el futuro se construye un panel interno de gestión de reservas o inventario donde prime la rapidez de componentes ya resueltos.
 
+
+## Sección de Inscripción — Rueda Nocturna (Sprint de 40 minutos)
+
+### Tiempo y estimación
+- **Tiempo límite establecido:** 40 minutos
+- **Tiempo real estimado (nivel principiante):** 32 minutos
+  - Estructura semántica (`<form>`, `<fieldset>`, `<legend>`, `<label>` y controles): ~12 min
+  - Reglas de validación nativa (`required`, `minlength`, `pattern`, `title`, `min`, `max`): ~6 min
+  - Estilos responsivos con Tailwind (`md:grid-cols-2`, `dark:`, `focus-visible:`) y recompilación: ~8 min
+  - Pruebas de validación (vacío, inválido, válido) y navegación completa con teclado: ~6 min
+
+### Pruebas realizadas
+- **Formulario vacío:** Bloquea el envío nativamente e indica el primer campo obligatorio (`Nombre completo`).
+- **Datos inválidos:**
+  - Nombre con menos de 3 caracteres (`minlength="3"`): rechazado con mensaje nativo.
+  - Correo sin formato `@`: rechazado por `type="email"`.
+  - Celular con menos/más de 10 dígitos o sin iniciar por `3` (`pattern="3[0-9]{9}"`): rechazado mostrando el `title` explicativo.
+  - Acompañantes fuera del rango `0` a `3` (`min="0" max="3"`): rechazado.
+  - Envío sin marcar la casilla de condiciones (`required`): bloqueado.
+- **Accesibilidad con teclado:** Recorrido completo usando `Tab` / `Shift + Tab`, selección en los `<select>` con flechas/Enter, activación del checkbox con `Space` y envío con `Enter`, con anillo de enfoque visible (`focus-visible:ring-4 focus-visible:ring-amarillo-farol`).
+- **Responsividad y temas:** Verificado en vista móvil (1 columna), escritorio (`md:grid-cols-2` en campos cortos), modo claro y modo oscuro (`dark:`).
+
+### Pendientes
+- Conectar el evento `submit` en JavaScript para mostrar una confirmación dinámica en pantalla sin recargar la página (actualmente envía a `#` tras pasar la validación nativa).
+  
+  #### Tiempo de elaboración 38 minutos
